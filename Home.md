@@ -36,13 +36,14 @@ This course examines the basic principles and methodologies used in the design o
 | Week 1 | IP Review |
 | Week 2  | VLSM - Variable Length Subnet Mask |
 | Week 3 | Enterprise DHCP |
-| Week 4 | Console Access |
+| Week 4 | Hierarchical Internetworking Model |
 | Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
-| Week 5 | Small Enterprise Class Lab |
+| Week 6 | NAT - Network Address Translation |
+| Week 7 | DNS - Domain Name Server |
+| Week 8 | OSPF - Open Shortest Path First |
+| Week 9 – 10 | WAN Routing & BGP - Border Gateway Protocol |
+| Week 11 | Network Zoning & ACLs |
+| Week 12 | IPv6 |
+| Week 13 | IPsec and VPN |
+| Week 14 | Load Balancing |
+| Week 15 | Final Project |
