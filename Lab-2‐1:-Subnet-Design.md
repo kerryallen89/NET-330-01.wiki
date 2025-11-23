@@ -30,8 +30,94 @@ The lab was completed using this Packet Tracer file [here](https://champlain.ins
 * East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
+I began by configuring each of the edge switches. Here I used the following commands to create the appropriate VLANs for each edge switch:
 
+````
+# Elevate terminal
+enable 
 
+# Enter the configuration terminal
+configure terminal
+
+# Create a VLAN with the database value of 100
+vlan 100
+
+# Name the VLAN to 'FacStaff'
+name FacStaff
+
+# Create a VLAN with the database value of 110
+vlan 110
+
+# Name the VLAN to 'Student'
+name Student
+
+# East-02 switch ONLY - Create a VLAN with a database value of 130
+vlan 130
+
+# East-02 switch ONLY - Name the VLAN to 'Lab1'
+name Lab1
+
+# West-02 switch ONLY - Create a VLAN with a database value of 140
+vlan 140
+
+# West-02 switch ONLY - Name the VLAN to 'Lab2'
+name Lab2
+````
+From here, I configured the interfaces to use the appropriate VLANs. I did this by running the following commands:
+````
+# Exit vlan configuration
+exit
+
+# Configure the ports 4-12
+interface range FastEthernet 0/4-12
+
+# Set each of these interfaces to set the switch port mode to access, and use the VLAN 100 (FacStaff)
+switchport access vlan 100
+
+# Exit out of the interface configuration
+exit 
+
+# Configure the ports 13-20
+interface range FastEthernet 0/13-20
+
+# Set each of these interfaces to set the switch port mode to access, and use the VLAN 110 (Student)
+switchport access vlan 110
+
+# Exit out of the interface configuration
+exit 
+
+# East-Edge-02 switch ONLY - Configure the ports 21-24
+interface range FastEthernet 0/21-24
+
+# East-Edge-02 switch ONLY - Set each of these interfaces to set the switch port mode to access, and use the VLAN 130 (Lab1)
+switchport access vlan 130
+
+# West-Edge-02 switch ONLY - Configure the ports 21-24
+interface range FastEthernet 0/21-24
+
+# West-Edge-02 switch ONLY - Set each of these interfaces to set the switch port mode to access, and use the VLAN 140 (Lab2)
+switchport access vlan 140
+
+# Exit out of the configuration terminal
+exit
+````
+### Configure End User Devices:
+
+I configured each of my FacStaff PCs. The default gateway is 10.5.11.1, a /24 subnet mask of 255.255.255.0, and a valid IP underneath that network (10.5.11.2-7):
+
+<img width="699" height="289" alt="image" src="https://github.com/user-attachments/assets/a648ce04-a888-4346-99a2-75a5b56e01ed" />
+
+Then, I configured each of the Student PCs. I gave each of these a default gateway of 10.5.8.1, a /23 subnet mask of 255.255.254.0, and a valid IP address underneath that network (10.5.8.2-7):
+
+<img width="698" height="286" alt="image" src="https://github.com/user-attachments/assets/27c766de-a1e4-4c4b-a39d-75b62ae573a8" />
+
+After, I configured each of the Lab1 PCs. I gave each of these a default gateway of 10.5.12.1, a /26 subnet mask of 255.255.255.192, and a valid IP address underneath that network (10.5.12.2-3):
+
+<img width="704" height="294" alt="image" src="https://github.com/user-attachments/assets/d3be1916-2515-4714-81d6-79b4a9e6301d" />
+
+I then configured the Lab2 PC. I gave it a default gateway of 10.5.12.65, a /26 subnet mask of 255.255.255.192, and a valid IP address underneath that network (10.5.12.66):
+
+<img width="693" height="297" alt="image" src="https://github.com/user-attachments/assets/9f79c659-90a9-4ef3-92d5-ecae8e17c9b2" />
 
 
 
