@@ -16,7 +16,7 @@ Below is a VLAN table I created for this lab:
 
 The lab was completed using this Packet Tracer file [here](https://champlain.instructure.com/courses/2477302/files/365941981/download?wrap=1)
 
-### Edge Configuration - use the following guidelines:
+### Edge Configuration - Use the Following Guidelines:
 
 **Configure Edge Switches**
 
@@ -119,8 +119,91 @@ I then configured the Lab2 PC. I gave it a default gateway of 10.5.12.65, a /26 
 
 <img width="693" height="297" alt="image" src="https://github.com/user-attachments/assets/9f79c659-90a9-4ef3-92d5-ecae8e17c9b2" />
 
+### Part 04 - Cabling the edge switches
 
+I started off cabling the FacStaff PCs. Use copper straight-through cables, then cable FastEthernet0 on each PC to its respective switch on the correct interface for the VLAN that is configured for that group (FastEthernet0/4-5). Continue this to complete cabling the rest of the Student PCs on interfaces FastEthernet0/13-14, and Lab1/Lab2 PCs on interfaces FastEthernet0/21-24:
 
+<img width="1245" height="572" alt="image" src="https://github.com/user-attachments/assets/509d8d71-f273-4cd5-bc12-b212628ee8fb" />
 
+With each of my PCs cabled, I tested that they had been configured properly. I pinged across on and across VLANs to ensure that each of the VMs on the same VLAN should be able to communicate, but not those on different VLANs: 
 
+<img width="1229" height="792" alt="image" src="https://github.com/user-attachments/assets/f9c10e5f-8037-43d3-a984-e2193d42534f" />
 
+### Part 05 - Configure Switches For Trunking
+
+To configure each of the core switches, I ran the following commands in CLI:
+
+````
+# Elevate the terminal
+enable
+
+# Enter the configuration terminal
+configure terminal
+
+# Create a VLAN with the database value of 100
+vlan 100
+
+# Name the VLAN to 'FacStaff'
+name FacStaff
+
+# Create a VLAN with the database value of 110
+vlan 110
+
+# Name the VLAN to 'Student'
+name Student
+
+# Create a VLAN with a database value of 130
+vlan 130
+
+# Name the VLAN to 'Lab1'
+name Lab1
+
+# Create a VLAN with a database value of 140
+vlan 140
+
+# Name the VLAN to 'Lab2'
+name Lab2
+
+# Exit VLAN configuration
+exit
+
+# Configure interfaces FastEthernet 0/1-2
+interface range FastEthernet 0/1-2
+
+# Set the switchport mode to trunk and the encapsulation method to dot1q
+switchport trunk encapsulation dot1q
+switchport mode trunk
+
+# Set trunk access for the newly created VLANs (100, 110, 130, 140)
+switchport trunk allowed vlan add 100
+switchport trunk allowed vlan add 110
+switchport trunk allowed vlan add 130
+switchport trunk allowed vlan add 140
+````
+Moving on, I configured each of the edge switches' FastEthernet 0/1-2 interfaces to allow for trunking for the newly created VLANs. I did this with the following commands:
+````
+# Elevate CLI
+enable
+
+# Enter the configuration terminal
+configuration terminal
+
+# Configure interfaces FastEthernet 0/1-2
+interface range FastEthernet 0/1-2
+
+# Set the switchport mode to trunk
+switchport mode trunk
+
+# Set trunk access for the newly created VLANs (100, 110, 130, 140)
+switchport trunk allowed vlan add 100
+switchport trunk allowed vlan add 110
+# East-Edge-02 ONLY
+switchport trunk allowed vlan add 130
+# West-Edge-02 ONLY
+switchport trunk allowed vlan add 140
+````
+### Part 06 - Cabling the Core Switches
+
+To cable the Core Switches, I selected the copper cross-over cable, then cabled FastEthernet 0/1 on each edge switch to FastEthernet 0/1-2 on the core switches.
+
+<img width="1299" height="522" alt="image" src="https://github.com/user-attachments/assets/f961c410-c618-44dc-adb8-b5e0d92cc98a" />
