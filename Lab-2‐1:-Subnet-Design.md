@@ -207,3 +207,38 @@ switchport trunk allowed vlan add 140
 To cable the Core Switches, I selected the copper cross-over cable, then cabled FastEthernet 0/1 on each edge switch to FastEthernet 0/1-2 on the core switches.
 
 <img width="1299" height="522" alt="image" src="https://github.com/user-attachments/assets/f961c410-c618-44dc-adb8-b5e0d92cc98a" />
+
+Then I verified that each PC on a VLAN could ping a PC on the same VLAN on a different switch:
+
+<img width="429" height="109" alt="image" src="https://github.com/user-attachments/assets/bdec8f0c-3cbc-45c0-b8ff-66f783b73f05" />
+
+### Part 07 - Enable Routing
+
+Now on to setting up routing, Go to the command line on the East-Core-Switch, then run the following commands to enable IP routing, and configure each VLAN with an IP:
+
+````
+# Elevate CLI
+enable
+
+# Enter the configuration terminal
+configuration terminal
+
+# Enable routing
+ip routing
+
+# Configure VLAN 100 (FacStaff)
+interface vlan 100
+ip address 10.5.11.1 255.255.255.0 
+
+# Configure VLAN 110 (Student)
+interface vlan 110
+ip address 10.5.8.1 255.255.254.0 
+
+# Configure VLAN 130 (Lab1)
+interface vlan 130
+ip address 10.5.12.1 255.255.255.192
+
+# Configure VLAN 140 (Lab2)
+interface vlan 140
+ip address 10.5.12.65 255.255.255.192
+````
