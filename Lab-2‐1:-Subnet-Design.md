@@ -186,7 +186,7 @@ Moving on, I configured each of the edge switches' FastEthernet 0/1-2 interfaces
 enable
 
 # Enter the configuration terminal
-configuration terminal
+configure terminal
 
 # Configure interfaces FastEthernet 0/1-2
 interface range FastEthernet 0/1-2
@@ -221,7 +221,7 @@ Now on to setting up routing, Go to the command line on the East-Core-Switch, th
 enable
 
 # Enter the configuration terminal
-configuration terminal
+configure terminal
 
 # Enable routing
 ip routing
@@ -241,4 +241,40 @@ ip address 10.5.12.1 255.255.255.192
 # Configure VLAN 140 (Lab2)
 interface vlan 140
 ip address 10.5.12.65 255.255.255.192
+````
+
+### Part 08 - Configure East-West Trunk
+
+Now we need to configure each core switch so that they can communicate with each other. This is done by running the following commands:
+
+````
+# Elevate CLI
+enable
+
+# Enter the configuration terminal
+configure terminal
+
+# Select the GigabitEthernet 0/1 interface
+interface GigabitEthernet 0/1
+
+# Set the switchport mode to trunk and the encapsulation method to dot1q
+switchport trunk encapsulation dot1q
+switchport mode trunk
+
+# Set trunk access for the newly created VLANs (100, 110, 130, 140)
+switchport trunk allowed vlan add 100
+switchport trunk allowed vlan add 110
+switchport trunk allowed vlan add 130
+switchport trunk allowed vlan add 140
+````
+
+I then cabled the core switches together with copper straight-through cables on the GigabitEthernet 0/1 interface. I then pinged across the network to ensure that PCs could ping other PCs on the other end of the network as shown below!
+
+<img width="1266" height="527" alt="image" src="https://github.com/user-attachments/assets/a00c9c69-44b1-4972-8209-fc5e65a95174" />
+
+<img width="687" height="82" alt="image" src="https://github.com/user-attachments/assets/0e79110d-e478-459e-8b06-2b18429d0c71" />
+
+I saved my switch configs by running this command:
+````
+copy running-config startup-config
 ````
