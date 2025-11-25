@@ -25,63 +25,43 @@ For our infrastructure, we needed to create a single-distributed area. So I star
 
 <img width="940" height="637" alt="image" src="https://github.com/user-attachments/assets/8c80bddd-f140-4555-b133-03fcb81647ad" />
 
-## Part 04 - Configuring the Hospital Router
+## Deliverable - Screenshot of PC with DHCP
 
-Below is the needed configuration for the Hospital Router!
+Here is the North Clinic PC with an address given by the DHCP server:
 
-````
-enable 
-configure terminal
-hostname Hospital-Router
-ip routing 
+<img width="798" height="484" alt="image" src="https://github.com/user-attachments/assets/0ac08cfa-42ae-4ffd-badd-348cac697214" />
 
-interface vlan 1
-ip address 10.26.6.1 255.255.255.0
-exit
+Here is a picture of me running `ipconfig` in the command prompt on the North Clinic PC:
 
-vlan 100
-name Clinic
-exit
-interface vlan 100
-ip address 10.26.0.1 255.255.254.0
-exit
+<img width="534" height="308" alt="image" src="https://github.com/user-attachments/assets/d8e6519d-0b22-4796-8062-93557dd53de5" />
 
-vlan 200
-name Visitor
-exit
-interface vlan 200
-ip address 10.26.2.1 255.255.254.0
-exit
+## Deliverable - Screenshot of PCs on different subnets pinging 
 
-vlan 300
-name Office
-exit
-interface vlan 300
-ip address 10.26.4.1 255.255.254.0
-exit
+Here is the North Clinic PC pinging the North Office PC!
 
-vlan 400
-name Counseling
-exit
-interface vlan 400
-ip address 10.26.7.1 255.255.255.0
+<img width="1135" height="597" alt="image" src="https://github.com/user-attachments/assets/31e484d1-f865-444c-b1fc-b65edb615d84" />
 
-exit
+## Deliverable - North PC pinging South PC
 
-interface range FastEthernet0/1-3
-switchport trunk encapsulation dot1q
-switchport trunk allowed vlan add 1
-switchport trunk allowed vlan add 100
-switchport trunk allowed vlan add 200
-switchport trunk allowed vlan add 300
-switchport trunk allowed vlan add 400
-exit
-````
-## Screenshot of PC with DHCP
+Here is the North Visitor PC pinging the South Office PC!
 
-<img width="695" height="295" alt="image" src="https://github.com/user-attachments/assets/5a793226-f531-44fd-a1f2-361037080251" />
+<img width="915" height="567" alt="image" src="https://github.com/user-attachments/assets/dfad6cb0-f91b-42fa-ad7a-dd88a8166cef" />
 
+## Deliverable - DNS Resolution
 
-## Screenshot of PCs pinging
+Here is a screenshot of my A records for `dhcp.station.three.com` and `dhcp.station.two.com`. Alongside this screenshot, I provided me renewing my network addresses, as well as pinging both station two and three!
 
-## DNS Resolution
+<img width="993" height="576" alt="image" src="https://github.com/user-attachments/assets/6568b4c1-dbfc-4d34-b318-0ed53e02fe4f" />
+
+## BONUS DELIVERABLES - 1 + 2: Finish South Wing & Finish configuring Counseling Center Edge Switch and clients
+
+<img width="492" height="278" alt="image" src="https://github.com/user-attachments/assets/e2b8db0a-c147-4638-800e-94619c8eb355" />
+
+Also, Counseling and South have the ability to ping all parts of the enterprise!
+
+<img width="596" height="141" alt="image" src="https://github.com/user-attachments/assets/8897c966-cb91-4503-b9e0-59c22a91c361" />
+
+## FINAL INFRASTRUCTURE
+
+<img width="1146" height="728" alt="image" src="https://github.com/user-attachments/assets/1767642e-b05d-4acd-8471-098749828cd8" />
+
