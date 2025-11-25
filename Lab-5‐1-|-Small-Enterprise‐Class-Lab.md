@@ -79,9 +79,12 @@ exit
 ````
 
 ## Part 05 - Configuring the North Core Switch
+
+Below is the needed configuration for the North Core Switch!
+
 ````
 enable
-configuration terminal 
+configure terminal 
 hostname North-Core
 
 vlan 100
