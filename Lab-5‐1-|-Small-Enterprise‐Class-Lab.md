@@ -103,18 +103,22 @@ exit
 
 interface vlan 1
 ip address 10.10.0.1 255.255.255.0
+exit
 
 interface vlan 100
 ip address 10.10.1.1 255.255.254.0
+exit
 
 interface vlan 110
 ip address 10.10.3.1 255.255.254.0
 
 interface vlan 120
 ip address 10.10.5.1 255.255.254.0
+exit
 
 interface vlan 130
 ip address 10.10.7.1 255.255.255.0
+exit
 
 interface range FastEthernet0/1-3
 switchport mode trunk
@@ -123,3 +127,4 @@ switchport trunk allowed vlan add 100
 switchport trunk allowed vlan add 110
 switchport trunk allowed vlan add 120
 switchport trunk allowed vlan add 130
+exit
