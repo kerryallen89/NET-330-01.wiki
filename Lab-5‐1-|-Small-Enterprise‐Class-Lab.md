@@ -128,3 +128,100 @@ switchport trunk allowed vlan add 110
 switchport trunk allowed vlan add 120
 switchport trunk allowed vlan add 130
 exit
+````
+
+## Part 06 - Configure the North Wing Edge switch
+
+Below is the needed configuration for the North Wing Edge Switch!
+
+````
+enable
+configure terminal
+hostname North-Wing
+
+vlan 100
+name Clinic
+
+vlan 110 
+name Visitor
+
+vlan 120
+name Office
+
+vlan 130
+name Counseling
+
+exit 
+
+interface vlan 1
+ip address 10.10.0.1 255.255.255.0
+
+interface vlan 100
+ip address 10.10.1.1 255.255.254.0
+
+interface vlan 110
+ip address 10.10.3.1 255.255.254.0
+
+interface vlan 120
+ip address 10.10.5.1 255.255.254.0
+
+interface vlan 130
+ip address 10.10.7.1 255.255.255.0
+
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan add 1
+switchport trunk allowed vlan add 100
+switchport trunk allowed vlan add 110
+switchport trunk allowed vlan add 120
+switchport trunk allowed vlan add 130
+
+# Set Clinic 
+interface range FastEthernet0/2-7
+switchport mode access 
+switchport access vlan 100
+
+# Set Visitor
+interface range FastEthernet0/8-11
+switchport mode access 
+switchport access vlan 110
+
+# Set Office
+interface range FastEthernet0/12-17 
+switchport mode access 
+switchport access vlan 120
+
+exit
+exit
+copy run start
+````
+## Part 07 - Configuring the Data Center Core Switch
+
+Below is the needed configuration for the Data Center Core Switch!
+
+````
+enable
+configure terminal
+hostname Data-Center-Core
+
+int vlan 1
+ip address 10.10.0.1 255.255.255.0
+no shutdown
+````
+## Part 08 - Configure DHCP Server
+
+In order to configure the `DHCP Server`, start off by going to its IP configuration and giving it an IP address of 10.10.0.2, a /24 subnet of 255.255.255.0, and finally a default gateway of 10.10.0.1.
+
+<img width="684" height="265" alt="image" src="https://github.com/user-attachments/assets/30696f41-3fd8-46ea-bf4c-9392325ebb00" />
+
+Now, go to the 'Services' tab and selected DHCP. I turned DHCP on and added the corresponding DHCP pools for the client VLANs.
+
+<img width="822" height="703" alt="image" src="https://github.com/user-attachments/assets/6676d7b5-3cfb-4e12-a110-b832e9fa7b0d" />
+
+Go to the CLI on the `Hospital Router` and run the following commands to set an IP helper address pointing to the DHCP Server:
+
+````
+enable
+configure terminal
+ip helper-address 10.10.0.2
+````
