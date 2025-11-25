@@ -37,20 +37,20 @@ ip routing
 
 vlan 100
 name Clinic
-
-# For some reason, it was throwing up an invalid input when I didn't do "interface vlan 100". 
-Not sure what happened.
-
 exit
 interface vlan 100
 ip address 10.10.1.1 255.255.254.0
 
 vlan 110
 name Visitor
+exit
+interface vlan 110
 ip address 10.10.3.1 255.255.254.0
 
 vlan 120
 name Office
+exit
+interface vlan 120
 ip address 10.10.5.1 255.255.254.0
 
 vlan 130
