@@ -223,5 +223,19 @@ Go to the CLI on the `Hospital Router` and run the following commands to set an 
 ````
 enable
 configure terminal
+
+interface vlan 1
+ip helper-address 10.10.0.2
+
+interface vlan 100
+ip helper-address 10.10.0.2
+
+interface vlan 110
+ip helper-address 10.10.0.2
+
+interface vlan 120
+ip helper-address 10.10.0.2
+
+interface vlan 130
 ip helper-address 10.10.0.2
 ````
