@@ -44,18 +44,21 @@ name Clinic
 exit
 interface vlan 100
 ip address 10.10.1.1 255.255.254.0
+exit
 
 vlan 110
 name Visitor
 exit
 interface vlan 110
 ip address 10.10.3.1 255.255.254.0
+exit
 
 vlan 120
 name Office
 exit
 interface vlan 120
 ip address 10.10.5.1 255.255.254.0
+exit
 
 vlan 130
 name Counseling
@@ -72,4 +75,5 @@ switchport trunk allowed vlan add 100
 switchport trunk allowed vlan add 110
 switchport trunk allowed vlan add 120
 switchport trunk allowed vlan add 130
+exit
 ````
