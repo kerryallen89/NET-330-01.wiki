@@ -6,17 +6,17 @@ For this lab, your assigned network is:
 
 10.x.0.0/16 where x is the number of the day you were born. (e.g. 10.5.0.0/16)
 
-## 1. Design Addressing
+## Part 01 - Design Addressing
 
 Below is a VLAN table I created for this lab:
 
 <img width="965" height="267" alt="image" src="https://github.com/user-attachments/assets/3a68384f-c9a0-4f58-99ac-1a53b9f889ed" />
 
-## Start Building Network in Packet Tracer
+### Start Building Network in Packet Tracer
 
 The lab was completed using this Packet Tracer file [here](https://champlain.instructure.com/courses/2477302/files/365941981/download?wrap=1)
 
-### Edge Configuration - Use the Following Guidelines:
+## Part 02 - Edge Configuration => Use the Following Guidelines:
 
 **Configure Edge Switches**
 
@@ -101,7 +101,7 @@ switchport access vlan 140
 # Exit out of the configuration terminal
 exit
 ````
-### Configure End User Devices:
+## Part 03 - Configure End User Devices
 
 I configured each of my FacStaff PCs. The default gateway is 10.5.11.1, a /24 subnet mask of 255.255.255.0, and a valid IP underneath that network (10.5.11.2-7):
 
@@ -119,7 +119,7 @@ I then configured the Lab2 PC. I gave it a default gateway of 10.5.12.65, a /26 
 
 <img width="693" height="297" alt="image" src="https://github.com/user-attachments/assets/9f79c659-90a9-4ef3-92d5-ecae8e17c9b2" />
 
-### Part 04 - Cabling the edge switches
+## Part 04 - Cabling the edge switches
 
 I started off cabling the FacStaff PCs. Use copper straight-through cables, then cable FastEthernet0 on each PC to its respective switch on the correct interface for the VLAN that is configured for that group (FastEthernet0/4-5). Continue this to complete cabling the rest of the Student PCs on interfaces FastEthernet0/13-14, and Lab1/Lab2 PCs on interfaces FastEthernet0/21-24:
 
@@ -129,7 +129,7 @@ With each of my PCs cabled, I tested that they had been configured properly. I p
 
 <img width="1229" height="792" alt="image" src="https://github.com/user-attachments/assets/f9c10e5f-8037-43d3-a984-e2193d42534f" />
 
-### Part 05 - Configure Switches For Trunking
+## Part 05 - Configure Switches For Trunking
 
 To configure each of the core switches, I ran the following commands in CLI:
 
@@ -202,7 +202,7 @@ switchport trunk allowed vlan add 130
 # West-Edge-02 ONLY
 switchport trunk allowed vlan add 140
 ````
-### Part 06 - Cabling the Core Switches
+## Part 06 - Cabling the Core Switches
 
 To cable the Core Switches, I selected the copper cross-over cable, then cabled FastEthernet 0/1 on each edge switch to FastEthernet 0/1-2 on the core switches.
 
@@ -212,7 +212,7 @@ Then I verified that each PC on a VLAN could ping a PC on the same VLAN on a dif
 
 <img width="429" height="109" alt="image" src="https://github.com/user-attachments/assets/bdec8f0c-3cbc-45c0-b8ff-66f783b73f05" />
 
-### Part 07 - Enable Routing
+## Part 07 - Enable Routing
 
 Now on to setting up routing, Go to the command line on the East-Core-Switch, then run the following commands to enable IP routing, and configure each VLAN with an IP:
 
@@ -243,7 +243,7 @@ interface vlan 140
 ip address 10.5.12.65 255.255.255.192
 ````
 
-### Part 08 - Configure East-West Trunk
+## Part 08 - Configure East-West Trunk
 
 Now we need to configure each core switch so that they can communicate with each other. This is done by running the following commands:
 
