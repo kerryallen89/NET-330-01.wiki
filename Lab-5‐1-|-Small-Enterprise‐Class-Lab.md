@@ -24,3 +24,61 @@ For a deliverable, we had to set up a VLAN table. This consisted of the names of
 For our infrastructure, we needed to create a single-distributed area. So I started off by creating three sections: border, core, and edge. In my border area, I put a 3560-24PS multilayer switch in my Border, then named it `Hospital Router`. Then, I put three 2960-24TT switches named `North Core`, `South Core`, and `Data Center Core` inside the Core. I then attached two Server-PTs to the `Data Center Core`, naming them `DNS Server` and `DHCP Server`. After, I used copper-cross-over wires and wired each of the core switches to the `Hospital Router`, and the edge switches to their respective core switches. Finally, using copper-straight-through, I connected each of the servers to the `Data Center Core`. Here is the completed infrastructure for Deliverable 2!
 
 <img width="980" height="661" alt="image" src="https://github.com/user-attachments/assets/7e6e1cb0-d1dc-48f9-9807-420c4c5ed1f1" />
+
+## Part 04 - Configuring the Hospital Router
+
+Below is the needed configuration for the Hospital Router!
+
+````
+enable 
+configure terminal
+hostname Hospital-Router
+ip routing 
+
+vlan 100
+name Clinic
+
+# For some reason, it was throwing up an invalid input when I didn't do "interface vlan 100". 
+Not sure what happened.
+
+exit
+interface vlan 100
+ip address 10.10.1.1 255.255.254.0
+
+vlan 110
+name Visitor
+ip address 10.10.3.1 255.255.254.0
+
+vlan 120
+name Office
+ip address 10.10.5.1 255.255.254.0
+
+vlan 130
+name Counseling
+ip address 10.10.7.1 255.255.255.0
+
+exit
+
+interface vlan 1
+ip address 10.10.0.1 255.255.255.0
+
+interface vlan 100
+ip address 10.10.1.1 255.255.254.0
+
+interface vlan 110
+ip address 10.10.3.1 255.255.254.0
+
+interface vlan 120
+ip address 10.10.5.1 255.255.254.0
+
+interface vlan 130
+ip address 10.10.7.1 255.255.255.0
+
+interface range FastEthernet0/1-3
+switchport trunk encapsulation dot1q
+switchport trunk allowed vlan add 1
+switchport trunk allowed vlan add 100
+switchport trunk allowed vlan add 110
+switchport trunk allowed vlan add 120
+switchport trunk allowed vlan add 130
+````
