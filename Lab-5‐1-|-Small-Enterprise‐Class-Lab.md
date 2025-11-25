@@ -130,7 +130,7 @@ switchport trunk allowed vlan add 130
 exit
 ````
 
-## Part 06 - Configure the North Wing Edge switch
+## Part 06 - Configure the North Wing Edge switch + South Wing and Counseling
 
 Below is the needed configuration for the North Wing Edge Switch!
 
