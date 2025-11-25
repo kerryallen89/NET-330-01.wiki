@@ -77,3 +77,46 @@ switchport trunk allowed vlan add 120
 switchport trunk allowed vlan add 130
 exit
 ````
+
+## Part 05 - Configuring the North Core Switch
+````
+enable
+configuration terminal 
+hostname North-Core
+
+vlan 100
+name Clinic
+
+vlan 110 
+name Visitor
+
+vlan 120
+name Office
+
+vlan 130
+name Counseling
+
+exit 
+
+interface vlan 1
+ip address 10.10.0.1 255.255.255.0
+
+interface vlan 100
+ip address 10.10.1.1 255.255.254.0
+
+interface vlan 110
+ip address 10.10.3.1 255.255.254.0
+
+interface vlan 120
+ip address 10.10.5.1 255.255.254.0
+
+interface vlan 130
+ip address 10.10.7.1 255.255.255.0
+
+interface range FastEthernet0/1-3
+switchport mode trunk
+switchport trunk allowed vlan add 1
+switchport trunk allowed vlan add 100
+switchport trunk allowed vlan add 110
+switchport trunk allowed vlan add 120
+switchport trunk allowed vlan add 130
