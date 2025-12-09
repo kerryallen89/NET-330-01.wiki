@@ -5,7 +5,7 @@ In this lab, we will be using the guided Packet Tracer Activity to practice usin
 Important Notes -
 
 * NOTE: There is a Typo in the Activity File - PC5's IP starts with 192.168 (there is a typo that says 192.169...)
-* Enable password is: cisco
+* Enable password is: `cisco`
 * Skip Step 4 (VTY line)
 * ISP network is 200.200.200.0/24
 
