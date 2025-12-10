@@ -54,7 +54,7 @@ exit
 exit
 copy run start
 ````
-### BTV-DIST-Multilayer Switch
+### BTV-Dist-Multilayer Switch
 ````
 enable
 configure terminal 
