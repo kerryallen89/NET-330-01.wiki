@@ -40,7 +40,7 @@ copy run start
 ````
 enable
 configure terminal
-hostname MTLRouter
+hostname MTL-Router
 interface fa0/0
 ip address 172.16.20.1 255.255.0.0
 no shutdown
@@ -54,54 +54,69 @@ exit
 exit
 copy run start
 ````
-### BTV-Dist-Multilayer Switch
+### BTV-DIST-Multilayer Switch
 ````
 enable
-configure terminal 
+conf t 
 hostname BTV-Dist-MultiLayerSwitch
+
+# Enable routing
 ip routing
+
+# Create the BTVUser VLAN
 vlan 5
 name BTVUser
+
 exit 
+
+# Create the BTVDataCenter VLAN
 vlan 6 
 name BTVDataCenter
+
 exit
+
+# Create the GW VLAN
 vlan 10
 name GW
-interface vlan 5
+
+# Set the IP for the BTVUser VLAN
+int vlan 5
 ip address 172.16.5.1 255.255.255.0
-interface vlan 6
+
+# Set the IP for the BTVDataCenter VLAN
+int vlan 6
 ip address 172.16.6.1 255.255.255.0
-interface vlan 10
+
+# Set the IP for the GW VLAN
+int vlan 10
 ip address 172.16.10.2 255.255.255.0
-interface fa0/2
+
+# Set the BTV user network
+int fa0/2
 switchport mode access
 switchport access vlan 5
 no shutdown
-interface fa0/6
+
+# Set the BTV data center network
+int fa0/6
 switchport mode access
 switchport access vlan 6
 no shutdown
-interface fa0/1
-switchport mode access
-switchport access vlan 10
+
+# Set the GW network
+int fa0/1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan add 5
+switchport trunk allowed vlan add 6
+switchport trunk allowed vlan add 10
 no shutdown
+
 exit
+
+# Configure OSPF for each of the directly connected networks
 router ospf 1
 network 172.16.10.0 0.0.0.255 area 0
 network 172.16.6.0 0.0.0.255 area 0
 network 172.16.5.0 0.0.0.255 area 0
 ````
-## Screenshots Needed
-
-### Screenshot of User-Laptop Pinging Montreal Laptop
-
-<img width="1384" height="702" alt="{BF8C43B2-4D1B-43C7-BCFF-95C77074B308}" src="https://github.com/user-attachments/assets/8e6130fc-71d3-4344-a804-7344d2f05692" />
-
-### `sh ip route` on BTV-Router
-
-<img width="565" height="387" alt="{348F2CCA-3A5C-458E-92C5-1F07F5C27E42}" src="https://github.com/user-attachments/assets/96ebaee3-8086-4f83-ab45-0bd922d7b05b" />
-
-### `sh ip route` on MTL-Router
-
-<img width="583" height="291" alt="{25AD8D67-DB61-4AA0-925C-3DF31C41B55F}" src="https://github.com/user-attachments/assets/9d4dd69a-f668-43ac-8fcd-188d7940dee8" />
