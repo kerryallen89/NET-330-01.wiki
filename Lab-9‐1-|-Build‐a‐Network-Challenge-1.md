@@ -57,64 +57,36 @@ copy run start
 ### BTV-DIST-Multilayer Switch
 ````
 enable
-conf t 
+configure terminal 
 hostname BTV-Dist-MultiLayerSwitch
-
-# Enable routing
 ip routing
-
-# Create the BTVUser VLAN
 vlan 5
 name BTVUser
-
 exit 
-
-# Create the BTVDataCenter VLAN
 vlan 6 
 name BTVDataCenter
-
 exit
-
-# Create the GW VLAN
 vlan 10
 name GW
-
-# Set the IP for the BTVUser VLAN
-int vlan 5
+interface vlan 5
 ip address 172.16.5.1 255.255.255.0
-
-# Set the IP for the BTVDataCenter VLAN
-int vlan 6
+interface vlan 6
 ip address 172.16.6.1 255.255.255.0
-
-# Set the IP for the GW VLAN
-int vlan 10
+interface vlan 10
 ip address 172.16.10.2 255.255.255.0
-
-# Set the BTV user network
-int fa0/2
+interface fa0/2
 switchport mode access
 switchport access vlan 5
 no shutdown
-
-# Set the BTV data center network
-int fa0/6
+interface fa0/6
 switchport mode access
 switchport access vlan 6
 no shutdown
-
-# Set the GW network
-int fa0/1
-switchport trunk encapsulation dot1q
-switchport mode trunk
-switchport trunk allowed vlan add 5
-switchport trunk allowed vlan add 6
-switchport trunk allowed vlan add 10
+interface fa0/1
+switchport mode access
+switchport access vlan 10
 no shutdown
-
 exit
-
-# Configure OSPF for each of the directly connected networks
 router ospf 1
 network 172.16.10.0 0.0.0.255 area 0
 network 172.16.6.0 0.0.0.255 area 0
