@@ -19,7 +19,7 @@ Foster 202 Co. has a main office in Burlington and a smaller office in Montreal.
 ````
 enable
 configure terminal
-hostname BTV-Router
+hostname BTVRouter
 interface fa0/0
 ip address 172.16.10.1 255.255.255.0
 no shutdown
@@ -40,7 +40,7 @@ copy run start
 ````
 enable
 configure terminal
-hostname MTL-Router
+hostname MTLRouter
 interface fa0/0
 ip address 172.16.20.1 255.255.0.0
 no shutdown
@@ -92,3 +92,12 @@ network 172.16.10.0 0.0.0.255 area 0
 network 172.16.6.0 0.0.0.255 area 0
 network 172.16.5.0 0.0.0.255 area 0
 ````
+
+### Screenshot of User-Laptop Pinging Montreal Laptop
+
+<img width="1384" height="702" alt="{BF8C43B2-4D1B-43C7-BCFF-95C77074B308}" src="https://github.com/user-attachments/assets/8e6130fc-71d3-4344-a804-7344d2f05692" />
+
+### `sh ip route` on BTV-Router
+
+<img width="592" height="402" alt="{AC9DDEFB-F219-4FD4-8329-6CA645650201}" src="https://github.com/user-attachments/assets/59e5659d-42d7-45bd-988c-28fcd91e1ff9" />
+
