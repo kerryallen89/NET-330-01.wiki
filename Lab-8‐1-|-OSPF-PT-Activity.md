@@ -1,4 +1,4 @@
-# Lab 8 - OSPF PT Activity
+# Lab 8.1 - OSPF PT Activity
 
 In this individual lab, you will configure OSPF for a small enterprise with 4 routers.
 
