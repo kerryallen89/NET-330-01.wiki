@@ -10,6 +10,7 @@
 * Labs:
   * [Lab 2-1: Subnet Design](https://github.com/kerryallen89/NET-330-01/wiki/Lab-2%E2%80%901-%7C-Subnet-Design)
   * [Lab 3-2: Lab Prep](https://github.com/kerryallen89/NET-330-01/wiki/Lab-3%E2%80%902-%7C-Lab-Prep)
+  * [Lab 3-3: DHCP Server In Packet Tracer](https://github.com/kerryallen89/NET-330-01/wiki/Lab-3%E2%80%903-%7C-DHCP-Server-In-Packet-Tracer)
   * [Lab 4.1: Alternative Small Enterprise Lab](https://github.com/kerryallen89/NET-330-01/wiki/Lab-4%E2%80%901-%7C-Alternative-Small-Enterprise-Lab)
   * [Lab 5.1: Small Enterprise-Class Lab](https://github.com/kerryallen89/NET-330-01/wiki/Lab-5%E2%80%901-%7C-Small-Enterprise%E2%80%90Class-Lab)
   * [Lab 6-1: NAT Config - Static NAT](https://github.com/kerryallen89/NET-330-01/wiki/Lab-6%E2%80%901-%7C-NAT-Configuration-%E2%80%90-Static-NAT)
