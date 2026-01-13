@@ -1,4 +1,4 @@
-# Lab 4.1 | Alternative Small Enterprise Lab
+# Lab 4.1: Alternative Small Enterprise Lab
 
 ### VLAN Assignments Used:
 
